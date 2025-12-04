@@ -1,0 +1,11 @@
+[Unit]
+Description=Sync S3 bucket to SD card when wifi.json is present
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/sync_s3_from_sd.py
+
+[Install]
+WantedBy=multi-user.target

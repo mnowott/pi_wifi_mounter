@@ -1,0 +1,12 @@
+[Unit]
+Description=Run sd-s3-sync.service every 15 minutes
+
+[Timer]
+# Start 2 minutes after boot, then every 15 minutes
+OnBootSec=5min
+OnUnitActiveSec=15min
+Unit=sd-s3-sync.service
+Persistent=true
+
+[Install]
+WantedBy=timers.target
